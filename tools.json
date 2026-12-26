@@ -1,0 +1,178 @@
+[
+  {
+    "name": "Expected score",
+    "unit": "points/game",
+    "fields": [
+      {
+        "label": "Your Elo",
+        "default": 1650.0
+      },
+      {
+        "label": "Opponent Elo",
+        "default": 1750.0
+      }
+    ],
+    "expr": "1/(1+10**((b-a)/400))"
+  },
+  {
+    "name": "Rating change win",
+    "unit": "Elo points",
+    "fields": [
+      {
+        "label": "K factor",
+        "default": 20.0
+      },
+      {
+        "label": "Expected score",
+        "default": 0.36
+      }
+    ],
+    "expr": "a*(1-b)"
+  },
+  {
+    "name": "Rating change loss",
+    "unit": "Elo points",
+    "fields": [
+      {
+        "label": "K factor",
+        "default": 20.0
+      },
+      {
+        "label": "Expected score",
+        "default": 0.36
+      }
+    ],
+    "expr": "-a*b"
+  },
+  {
+    "name": "Performance rating",
+    "unit": "Elo",
+    "fields": [
+      {
+        "label": "Avg opponent Elo",
+        "default": 1700.0
+      },
+      {
+        "label": "Score (%)",
+        "default": 65.0
+      }
+    ],
+    "expr": "a+400*log10(b/(100-b))"
+  },
+  {
+    "name": "Win probability approx",
+    "unit": "%",
+    "fields": [
+      {
+        "label": "Elo difference",
+        "default": 100.0
+      }
+    ],
+    "expr": "100/(1+10**(-a/400))"
+  },
+  {
+    "name": "Games to target",
+    "unit": "games",
+    "fields": [
+      {
+        "label": "Points needed",
+        "default": 80.0
+      },
+      {
+        "label": "Points per game",
+        "default": 8.0
+      }
+    ],
+    "expr": "a/b"
+  },
+  {
+    "name": "Training hours yearly",
+    "unit": "hours/year",
+    "fields": [
+      {
+        "label": "Minutes/day",
+        "default": 30.0
+      },
+      {
+        "label": "Days/week",
+        "default": 6.0
+      }
+    ],
+    "expr": "a/60*b*52"
+  },
+  {
+    "name": "Tournament score needed",
+    "unit": "points",
+    "fields": [
+      {
+        "label": "Rounds",
+        "default": 7.0
+      },
+      {
+        "label": "Target (%)",
+        "default": 65.0
+      }
+    ],
+    "expr": "a*b/100"
+  },
+  {
+    "name": "Clock time per move",
+    "unit": "seconds/move",
+    "fields": [
+      {
+        "label": "Minutes total",
+        "default": 90.0
+      },
+      {
+        "label": "Moves",
+        "default": 40.0
+      }
+    ],
+    "expr": "a*60/b"
+  },
+  {
+    "name": "Opening repertoire size",
+    "unit": "lines",
+    "fields": [
+      {
+        "label": "Openings",
+        "default": 6.0
+      },
+      {
+        "label": "Lines each",
+        "default": 12.0
+      }
+    ],
+    "expr": "a*b"
+  },
+  {
+    "name": "Puzzle accuracy",
+    "unit": "%",
+    "fields": [
+      {
+        "label": "Solved",
+        "default": 42.0
+      },
+      {
+        "label": "Attempted",
+        "default": 60.0
+      }
+    ],
+    "expr": "a/b*100"
+  },
+  {
+    "name": "Club dues value",
+    "unit": "\u20ac/evening",
+    "fields": [
+      {
+        "label": "Dues (\u20ac/year)",
+        "default": 90.0
+      },
+      {
+        "label": "Evenings",
+        "default": 36.0
+      }
+    ],
+    "expr": "a/b"
+  }
+]
